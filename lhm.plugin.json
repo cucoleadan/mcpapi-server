@@ -1,0 +1,101 @@
+{
+  "identifier": "mcpapi",
+  "name": "MCPAPI",
+  "version": "1.0.1",
+  "description": "One MCP URL for every API and MCP server you use, your own APIs included. Three tools (search, details, execute), about 470 tokens however many APIs sit behind them. Sign in with OAuth on first use, or send a key as Authorization: Bearer <key>.",
+  "author": "MCPAPI",
+  "authorUrl": "https://getmcpapi.com",
+  "homepage": "https://getmcpapi.com/?utm_source=lobehub",
+  "cloudEndpoint": "https://mcpapi.one/mcp",
+  "category": "developer",
+  "icon": "https://getmcpapi.com/icon-512.png",
+  "tags": [
+    "api",
+    "openapi",
+    "gateway",
+    "mcp",
+    "oauth",
+    "developer-tools"
+  ],
+  "tools": [
+    {
+      "name": "search_tools",
+      "description": "Find API operations for a task. Describe the goal in plain words. Returns up to `limit` matches (default 5), best first: id, source, kind, summary, risk; none if nothing fits. Next: get_tool_details(id).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "What you want to do"
+          },
+          "source": {
+            "description": "Only this API's slug, e.g. \"stripe\"",
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "get_tool_details",
+      "description": "Get one operation's description, risk and input_schema before running it; an unknown id is an error. A nested argument is shown as a list of its `fields`; pass `field` to get that argument's full schema.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "An id from search_tools"
+          },
+          "field": {
+            "description": "Name of one nested argument to expand",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "execute_tool",
+      "description": "Run an operation on its API, as you: it may change data. `arguments` must match its input_schema (get_tool_details). Returns status: completed | denied | pending_approval | error, with a result or a reason.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "An id from search_tools"
+          },
+          "arguments": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "search_id": {
+            "description": "The search_id that found this tool",
+            "type": "string"
+          },
+          "connection": {
+            "description": "One of the API's connections that search_tools lists, e.g. \"sandbox\". Default: the usual one",
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    }
+  ]
+}
