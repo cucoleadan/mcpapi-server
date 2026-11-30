@@ -5,6 +5,7 @@ import starlight from '@astrojs/starlight'
 // https://starlight.astro.build/reference/configuration/
 export default defineConfig({
   site: 'https://docs.mcpapi.one',
+  redirects: { '/using/prompts': '/using/skills/' }, // renamed with the product (2026-11-30)
   integrations: [
     starlight({
       title: 'MCPAPI Docs',
@@ -32,7 +33,7 @@ export default defineConfig({
             'using/team-and-access',
             'using/agents-and-keys',
             'using/logs',
-            'using/prompts',
+            'using/skills',
           ],
         },
         { label: 'Reference', items: ['reference/tools', 'reference/authentication', 'reference/management-api', 'reference/limits'] },

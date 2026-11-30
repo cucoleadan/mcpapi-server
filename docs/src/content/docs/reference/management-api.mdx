@@ -1,6 +1,6 @@
 ---
 title: Management API
-description: Manage your workspace's APIs, members, access, keys, logs and prompts over HTTP.
+description: Manage your workspace's APIs, members, access, keys, logs and skills over HTTP.
 ---
 
 Everything the dashboard does is also an HTTP API at `https://mcpapi.one/v1`, described by its [OpenAPI spec](https://mcpapi.one/v1/openapi.yaml).
@@ -19,7 +19,7 @@ Call it with `Authorization: Bearer <key>`, using a key made on the dashboard's 
 | Agents and keys | `/v1/agents`, `/v1/keys` |
 | Workspace | `/v1/workspace`, `/v1/workspaces` |
 | Activity and logs | `/v1/activity`, `/v1/logs` |
-| Prompts | `/v1/prompts` |
+| Skills | `/v1/skills` |
 | Billing | `/v1/billing` |
 
 The same operations are available to your agent through the [MCPAPI connector](/reference/tools/#the-mcpapi-connector), with your role.
