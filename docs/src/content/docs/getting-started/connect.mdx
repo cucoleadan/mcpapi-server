@@ -125,6 +125,18 @@ mcp_servers:
     auth: oauth
 ```
 
+## Command line
+
+For agents with a shell, such as Claude Code, Codex or a script: they run a command when they need an API and carry no tool definitions. Needs Node 20 or later.
+
+```sh
+npm install -g @mcpapi/cli
+mcpapi login
+mcpapi search "refund a charge"
+```
+
+`mcpapi login` opens your browser to sign in and pick a workspace. On a server or in CI, set `MCPAPI_KEY` to a key from Connected Agents instead. See the [CLI reference](/reference/cli/).
+
 ## Any other MCP client
 
 Add a remote MCP server (streamable HTTP) with the server URL. It signs in with OAuth and dynamic client registration. A client that can't can send a key instead; see [Agents and keys](/using/agents-and-keys/).

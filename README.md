@@ -19,7 +19,7 @@ Connected directly, every tool definition is sent with every request. Stripe's A
 
 > Screenshots show a made-up workspace. Light and dark themes follow your GitHub appearance.
 
-This repository holds MCPAPI's [documentation site](docs/) and its listing metadata: `server.json` (Official MCP Registry), `mcp.json` and `plugin.json` (cursor.directory), `gemini-extension.json` (Gemini CLI), `glama.json` (Glama) and `lhm.plugin.json` (LobeHub). It also holds the [`mcpapi` command line](cli/) (`@mcpapi/cli` on npm), a client for the three tools. MCPAPI itself is a hosted service; its server source is not published here.
+This repository holds MCPAPI's [documentation site](docs/) and its listing metadata: `server.json` (Official MCP Registry), `mcp.json` and `plugin.json` (cursor.directory), `gemini-extension.json` (Gemini CLI), `glama.json` (Glama) and `lhm.plugin.json` (LobeHub). Besides MCP, the same tools are a [REST API](https://docs.mcpapi.one/reference/rest-api/) at `https://mcpapi.one/v1/tools`. This repository also holds the [`mcpapi` command line](cli/) (`@mcpapi/cli` on npm), a client for the three tools. MCPAPI itself is a hosted service; its server source is not published here.
 
 ## Tools
 
