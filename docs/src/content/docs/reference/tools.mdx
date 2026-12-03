@@ -37,7 +37,7 @@ Returns one operation's description, risk and `input_schema`, so the agent can b
 | `id` | string | An id from `search_tools`. |
 | `field` | string, optional | One nested argument to expand. |
 
-The schema is trimmed to the top level: a nested argument is listed by its `fields`. Pass `field` to get that argument's full schema. This keeps a large operation's schema small until the agent needs the detail.
+The schema is trimmed to the top level: a nested argument is listed by its `fields`. Pass `field` to get that argument's full schema. This keeps a large operation's schema small until the agent needs the detail. An object marked `additionalProperties: false` takes only the keys it lists; `execute_tool` refuses others.
 
 ## execute_tool
 

@@ -36,7 +36,7 @@ export default defineConfig({
             'using/skills',
           ],
         },
-        { label: 'Reference', items: ['reference/tools', 'reference/authentication', 'reference/management-api', 'reference/limits'] },
+        { label: 'Reference', items: ['reference/tools', 'reference/cli', 'reference/authentication', 'reference/management-api', 'reference/limits'] },
         { label: 'Account', items: ['account/plans-and-credits'] },
       ],
     }),

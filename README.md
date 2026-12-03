@@ -19,7 +19,7 @@ Connected directly, every tool definition is sent with every request. Stripe's A
 
 > Screenshots show a made-up workspace. Light and dark themes follow your GitHub appearance.
 
-This repository holds MCPAPI's [documentation site](docs/) and its listing metadata: `server.json` (Official MCP Registry), `mcp.json` and `plugin.json` (cursor.directory), `gemini-extension.json` (Gemini CLI), `glama.json` (Glama) and `lhm.plugin.json` (LobeHub). MCPAPI itself is a hosted service; its source is not published here.
+This repository holds MCPAPI's [documentation site](docs/) and its listing metadata: `server.json` (Official MCP Registry), `mcp.json` and `plugin.json` (cursor.directory), `gemini-extension.json` (Gemini CLI), `glama.json` (Glama) and `lhm.plugin.json` (LobeHub). It also holds the [`mcpapi` command line](cli/) (`@mcpapi/cli` on npm), a client for the three tools. MCPAPI itself is a hosted service; its server source is not published here.
 
 ## Tools
 
@@ -65,6 +65,16 @@ codex mcp login mcpapi
 ```json
 { "servers": { "mcpapi": { "type": "http", "url": "https://mcpapi.one/mcp" } } }
 ```
+
+**Command line** (no MCP client needed)
+
+```sh
+npm install -g @mcpapi/cli
+mcpapi login
+mcpapi search "refund a charge"
+```
+
+See the [CLI reference](https://docs.mcpapi.one/reference/cli/).
 
 **Any other MCP client**: add a remote server (streamable HTTP) with the URL above. A client that can't do OAuth can send `Authorization: Bearer <key>` with a key created on the dashboard's Agents page. Agents can set themselves up from https://mcpapi.one/auth.md.
 

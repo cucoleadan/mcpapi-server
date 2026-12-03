@@ -1,0 +1,16 @@
+{
+  "name": "@mcpapi/cli",
+  "version": "0.1.0",
+  "description": "MCPAPI's three tools from a terminal: search your APIs, read one operation, run it.",
+  "type": "module",
+  "bin": { "mcpapi": "mcpapi.js" },
+  "files": ["mcpapi.js"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node mcpapi.js --version && node mcpapi.js --help" },
+  "homepage": "https://docs.mcpapi.one/reference/cli/",
+  "repository": { "type": "git", "url": "git+https://github.com/cucoleadan/mcpapi-server.git", "directory": "cli" },
+  "bugs": "https://github.com/cucoleadan/mcpapi-server/issues",
+  "keywords": ["mcp", "mcpapi", "openapi", "cli", "agents"],
+  "license": "MIT",
+  "publishConfig": { "access": "public" }
+}

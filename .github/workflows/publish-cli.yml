@@ -1,0 +1,29 @@
+# Publishes @mcpapi/cli to npm when a tag cli-v<version> is pushed, through npm's trusted publishing
+# (OIDC, no stored token; provenance is attached). The tag must match cli/package.json's version.
+name: Publish CLI
+
+on:
+  push:
+    tags: ['cli-v*']
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cli
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+      - name: Tag matches the version
+        run: test "cli-v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+      - run: npm test
+      - run: npm publish
