@@ -17,7 +17,7 @@ curl https://mcpapi.one/v1/tools/search \
   -d '{"query": "refund a charge", "limit": 3}'
 ```
 
-Takes `query`, optionally `source` (one API's slug, e.g. `"stripe"`) and `limit` (1 to 20, default 5). Returns a `search_id` and `results`, each with `id`, `source`, `kind`, `summary` and `risk`.
+Takes `query`, optionally `source` (one API's slug, e.g. `"stripe"`), `kind` (`"skill"` for skills only) and `limit` (1 to 20, default 5). Returns a `search_id` and `results`, each with `id`, `source`, `kind`, `summary` and `risk`, and `skills` that fit, from skill id to summary.
 
 ## Details
 
@@ -26,7 +26,7 @@ curl https://mcpapi.one/v1/tools/stripe.PostRefunds \
   -H "Authorization: Bearer $MCPAPI_KEY"
 ```
 
-Returns the operation's `description`, `risk` and `input_schema`, trimmed to the top level. Add `?field=<argument>` for one nested argument in full.
+Returns the operation's `description`, `risk` and `input_schema`, trimmed to the top level. Add `?field=<argument>` for one nested argument in full. For a skill id (`skill:{api}/{name}`), it returns the skill's text and its `files`; `?field=<path>` returns one file.
 
 ## Run
 

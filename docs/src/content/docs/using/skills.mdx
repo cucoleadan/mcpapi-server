@@ -1,16 +1,18 @@
 ---
 title: Skills
-description: How-to guides in the Agent Skills format (SKILL.md), for one API or the whole workspace, listed by every connected client.
+description: How-to guides in the Agent Skills format (SKILL.md), for one API or the whole workspace, found by your agent when it searches.
 ---
 
 import Screenshot from '../../../components/Screenshot.astro';
 
-A skill writes down how your team does a task: which operations to use, in what order, what to check. Write one on the **Skills** page, or upload one, and every connected MCP client lists it as a prompt.
+A skill writes down how your team does a task: which operations to use, in what order, what to check. Write one on the **Skills** page, or upload one, and your agents find it when they search: `search_tools` returns the skills that fit next to the operations, and the agent reads one with `get_tool_details` before it starts. See [The three tools](/reference/tools/#search_tools). Every connected MCP client also lists it as a prompt.
 
 <Screenshot name="prompts" alt="The Skills page: skills grouped by API, with their instructions" />
 
 - **The Agent Skills format**: a skill is a `SKILL.md` file, with a `name` (lower case letters, digits and hyphens) and a `description` (what it does and when to use it), then Markdown instructions. Other frontmatter fields, like `license`, are kept.
-- **For one API or the whole workspace**: attach a skill to an API or MCP server, or to nothing. A skill on an API is listed only to people who can use that API, as `{slug}-{name}`.
+- **For one API or the whole workspace**: attach a skill to an API or MCP server, or to nothing. A skill on an API is shown whenever a search finds that API's operations, and only to people who can use that API. Any skill is shown when its name and description are close to what the agent asked. Its id is `skill:{slug}/{name}` (`skill:{name}` for the whole workspace); as a prompt it is `{slug}-{name}`.
+- **Files and scripts**: an agent reading a skill gets its file list and can read any file. Scripts come as text, for the agent to run in its own sandbox; MCPAPI never runs them.
+- **Name operations in it**: instructions that name operation ids (like `stripe.PostRefunds`) let the agent go straight to them, without searching again.
 - **Upload and download**: upload a `SKILL.md`, or a skill folder as a `.zip` with its other text files (like `references/`). Download any skill as a zip of its folder, to unzip into the skills folder of Claude Code, Cursor or any other agent that reads `SKILL.md`.
 - **Shared or yours**: anyone can keep their own skills. Owners and admins share a skill with the workspace, from the dashboard; an agent can save a skill for its person but can't share it.
 - **Placeholders**: `{{customer}}` in the instructions becomes an argument the client asks for when the skill is used as a prompt.

@@ -18,13 +18,14 @@ const FORM = { 'content-type': 'application/x-www-form-urlencoded' }
 
 const HELP = `mcpapi ${VERSION}: the APIs in your MCPAPI workspace, from a terminal.
 
-  mcpapi search <what you want to do> [--source <api>] [--limit <1-20>]
-  mcpapi details <id> [--field <argument>]
+  mcpapi search <what you want to do> [--source <api>] [--limit <1-20>] [--skills]
+  mcpapi details <id> [--field <argument or skill file>]
   mcpapi run <id> [--args '<json>' | --args -] [--connection <name>] [--search-id <id>]
   mcpapi login | logout | whoami
 
 Sign in with \`mcpapi login\` (opens your browser), or set MCPAPI_KEY to a key from the
-dashboard's Connected Agents page; the key wins when both are there. \`--args -\` reads the JSON
+dashboard's Connected Agents page; the key wins when both are there. \`--skills\` finds your
+team's skills only; \`details skill:...\` prints one. \`--args -\` reads the JSON
 from stdin. Replies are the tools' JSON; the exit code is 1 when a tool answers an error.
 Docs: https://docs.mcpapi.one/reference/cli/`
 
@@ -142,7 +143,7 @@ try {
   parsed = parseArgs({
     allowPositionals: true,
     options: {
-      source: { type: 'string' }, limit: { type: 'string' }, field: { type: 'string' }, args: { type: 'string' },
+      source: { type: 'string' }, limit: { type: 'string' }, skills: { type: 'boolean' }, field: { type: 'string' }, args: { type: 'string' },
       connection: { type: 'string' }, 'search-id': { type: 'string' }, help: { type: 'boolean', short: 'h' }, version: { type: 'boolean', short: 'v' },
     },
   })
@@ -153,7 +154,7 @@ if (o.version) console.log(VERSION)
 else if (o.help || !cmd) console.log(HELP)
 else if (cmd === 'search') {
   if (!rest.length) fail('Say what you want to do, e.g. `mcpapi search "refund a charge"`.')
-  await call('search_tools', { query: rest.join(' '), ...(o.source ? { source: o.source } : {}), ...(o.limit ? { limit: Number(o.limit) } : {}) })
+  await call('search_tools', { query: rest.join(' '), ...(o.source ? { source: o.source } : {}), ...(o.limit ? { limit: Number(o.limit) } : {}), ...(o.skills ? { kind: 'skill' } : {}) })
 } else if (cmd === 'details') {
   if (!rest[0]) fail('Give an id from `mcpapi search`, e.g. `mcpapi details stripe.PostRefunds`.')
   await call('get_tool_details', { id: rest[0], ...(o.field ? { field: o.field } : {}) })

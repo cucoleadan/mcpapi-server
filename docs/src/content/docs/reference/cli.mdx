@@ -22,15 +22,16 @@ When both are there, the key wins. `mcpapi whoami` says which one is in use; `mc
 ## Commands
 
 ```sh
-mcpapi search "refund a charge" [--source stripe] [--limit 5]
+mcpapi search "refund a charge" [--source stripe] [--limit 5] [--skills]
 mcpapi details stripe.PostRefunds [--field metadata]
+mcpapi details skill:stripe/refund-customer [--field references/policy.md]
 mcpapi run stripe.PostRefunds --args '{"charge":"ch_123"}' [--connection sandbox] [--search-id <id>]
 ```
 
 | Command | Tool | |
 | --- | --- | --- |
-| `search <words>` | `search_tools` | The words are the query. |
-| `details <id>` | `get_tool_details` | `--field` expands one nested argument. |
+| `search <words>` | `search_tools` | The words are the query. `--skills` finds skills only. |
+| `details <id>` | `get_tool_details` | `--field` expands one nested argument, or prints one of a skill's files. |
 | `run <id>` | `execute_tool` | `--args` is the arguments as a JSON object; `--args -` reads it from stdin, which avoids quoting trouble in some shells. |
 
 Each command prints the tool's reply as JSON, indented in a terminal and on one line when piped. The exit code is 1 when the tool answers `error` or `denied`, or the CLI can't sign in or reach MCPAPI, and 0 otherwise. A run that needs a person's approval answers `pending_approval` with a link in `approve`: once they approve, the same `mcpapi run` with the same arguments runs once.

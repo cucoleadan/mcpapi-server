@@ -2,7 +2,7 @@
   "identifier": "mcpapi",
   "name": "MCPAPI",
   "version": "1.0.1",
-  "description": "One MCP URL for every API and MCP server you use, your own APIs included. Three tools (search, details, execute), about 470 tokens however many APIs sit behind them. Sign in with OAuth on first use, or send a key as Authorization: Bearer <key>.",
+  "description": "One MCP URL for every API and MCP server you use, your own APIs included. Three tools (search, details, execute), about 485 tokens however many APIs sit behind them. Sign in with OAuth on first use, or send a key as Authorization: Bearer <key>.",
   "author": "MCPAPI",
   "authorUrl": "https://getmcpapi.com",
   "homepage": "https://getmcpapi.com/?utm_source=lobehub",
