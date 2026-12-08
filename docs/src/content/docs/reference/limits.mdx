@@ -15,6 +15,6 @@ Both answer `429` with a `Retry-After` header. They are counted per Cloudflare l
 - Only to the API's stored base URL, over HTTPS. Path parameters are encoded.
 - No redirects to another origin.
 - A 30-second timeout.
-- Responses are cut at 100 KB (an MCP server's rich results at 10 MB).
+- Responses are read up to 5 MB (an MCP server's rich results up to 10 MB). Over about 8,000 characters the agent gets an outline and reads parts of the result: see [Large results](/reference/tools/#large-results).
 - Form and multipart bodies are supported; cookie parameters are sent as one `Cookie` header.
 - If the API answers `429`, the agent gets `retry_after_seconds`.

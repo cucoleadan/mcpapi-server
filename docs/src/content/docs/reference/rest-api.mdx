@@ -36,7 +36,7 @@ curl https://mcpapi.one/v1/tools/stripe.PostRefunds/run \
   -d '{"arguments": {"charge": "ch_123"}}'
 ```
 
-Takes `arguments` matching the `input_schema`, optionally `search_id` and `connection`. The body may be empty for an operation without arguments.
+Takes `arguments` matching the `input_schema`, optionally `search_id`, `connection` and `select`. A large result answers with an `outline` and a `reply_id`; send `{"reply": "<reply_id>", "select": ["items.*.name"]}` to the same URL to read parts of it ([Large results](/reference/tools/#large-results)). The body may be empty for an operation without arguments.
 
 ## Responses
 

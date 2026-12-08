@@ -1,6 +1,6 @@
 {
   "name": "@mcpapi/cli",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "MCPAPI's three tools from a terminal: search your APIs, read one operation, run it.",
   "type": "module",
   "bin": {

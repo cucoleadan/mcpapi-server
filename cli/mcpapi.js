@@ -20,13 +20,16 @@ const HELP = `mcpapi ${VERSION}: the APIs in your MCPAPI workspace, from a termi
 
   mcpapi search <what you want to do> [--source <api>] [--limit <1-20>] [--skills]
   mcpapi details <id> [--field <argument or skill file>]
-  mcpapi run <id> [--args '<json>' | --args -] [--connection <name>] [--search-id <id>]
+  mcpapi run <id> [--args '<json>' | --args -] [--connection <name>] [--search-id <id>] [--select <path>]...
+  mcpapi run <id> --reply <reply_id> --select <path> [--select <path>]...
   mcpapi login | logout | whoami
 
 Sign in with \`mcpapi login\` (opens your browser), or set MCPAPI_KEY to a key from the
 dashboard's Connected Agents page; the key wins when both are there. \`--skills\` finds your
 team's skills only; \`details skill:...\` prints one. \`--args -\` reads the JSON
-from stdin. Replies are the tools' JSON; the exit code is 1 when a tool answers an error.
+from stdin. A large result comes as an outline and a reply_id: read parts with
+\`--reply\` and \`--select\` (e.g. \`items.*.name\`) without running again. Replies are the
+tools' JSON; the exit code is 1 when a tool answers an error.
 Docs: https://docs.mcpapi.one/reference/cli/`
 
 function fail(message) {
@@ -144,7 +147,7 @@ try {
     allowPositionals: true,
     options: {
       source: { type: 'string' }, limit: { type: 'string' }, skills: { type: 'boolean' }, field: { type: 'string' }, args: { type: 'string' },
-      connection: { type: 'string' }, 'search-id': { type: 'string' }, help: { type: 'boolean', short: 'h' }, version: { type: 'boolean', short: 'v' },
+      connection: { type: 'string' }, 'search-id': { type: 'string' }, select: { type: 'string', multiple: true }, reply: { type: 'string' }, help: { type: 'boolean', short: 'h' }, version: { type: 'boolean', short: 'v' },
     },
   })
 } catch (e) { fail(`${e.message}\n\n${HELP}`) }
@@ -161,11 +164,12 @@ else if (cmd === 'search') {
 } else if (cmd === 'run') {
   if (!rest[0]) fail('Give an id from `mcpapi search`, e.g. `mcpapi run stripe.GetBalance`.')
   let args = {}
+  if (o.reply !== undefined && o.args !== undefined) fail('--reply reads a stored result, so it takes no --args.')
   if (o.args !== undefined) {
     try { args = JSON.parse(o.args === '-' ? readFileSync(0, 'utf8') : o.args) } catch { fail('--args must be JSON, e.g. --args \'{"limit":3}\'.') }
     if (!args || typeof args !== 'object' || Array.isArray(args)) fail('--args must be a JSON object.')
   }
-  await call('execute_tool', { id: rest[0], arguments: args, ...(o['search-id'] ? { search_id: o['search-id'] } : {}), ...(o.connection ? { connection: o.connection } : {}) })
+  await call('execute_tool', { id: rest[0], arguments: args, ...(o['search-id'] ? { search_id: o['search-id'] } : {}), ...(o.connection ? { connection: o.connection } : {}), ...(o.select ? { select: o.select } : {}), ...(o.reply ? { reply: o.reply } : {}) })
 } else if (cmd === 'login') await login()
 else if (cmd === 'logout') {
   rmSync(FILE, { force: true })

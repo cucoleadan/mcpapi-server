@@ -3,7 +3,7 @@ title: The three tools
 description: search_tools, get_tool_details and execute_tool, with what each takes and returns.
 ---
 
-Your agent sees three tools, about 485 tokens of definitions in all. It finds an operation, reads its schema, and runs it. The same search finds your team's [skills](/using/skills/), and the agent reads one before a multi-step task.
+Your agent sees three tools, about 535 tokens of definitions in all. It finds an operation, reads its schema, and runs it. The same search finds your team's [skills](/using/skills/), and the agent reads one before a multi-step task.
 
 `search_tools` and `get_tool_details` are marked read-only (MCP `readOnlyHint`). `execute_tool` is marked as able to change data, including destructive operations, on outside APIs (`destructiveHint`, `openWorldHint`), so clients can ask before it runs.
 
@@ -54,6 +54,8 @@ Runs an operation.
 | `arguments` | object, optional | Must match the operation's `input_schema`. |
 | `search_id` | string, optional | The search that found this tool, for the logs. |
 | `connection` | string, optional | One of the API's connections that search listed, e.g. `"sandbox"`. Default: the usual one. |
+| `select` | string array, optional | Only these paths of the result, e.g. `"items.*.name"`. See [Large results](#large-results). |
+| `reply` | string, optional | A `reply_id` from an earlier run of this operation: select from that stored result instead of running. |
 
 Returns a `status`:
 
@@ -63,6 +65,28 @@ Returns a `status`:
 - `error`: the API or the request failed. API errors quote the API.
 
 If the API answers 429, the result includes `retry_after_seconds`. A skill id is an `error`: a skill is a guide, read with `get_tool_details`.
+
+### Large results
+
+A result over about 8,000 characters (about 2,000 tokens) doesn't come back whole. The agent gets an `outline` instead of `body`, one path per line with its value or size, arrays shown by their first item, and a `reply_id`:
+
+```text
+tasks: [1 item]
+tasks.0.result: [1 item]
+tasks.0.result.0.login: "you@example.com"
+tasks.0.result.0.money: {3 keys}
+tasks.0.result.0.rates: {2 keys}
+```
+
+It then reads only what it needs, without calling the API again (no credit is used):
+
+```json
+{ "id": "dataforseo.UserData", "reply": "<reply_id>", "select": ["tasks.0.result.0.money"] }
+```
+
+A path is keys and indexes joined by dots. `*` stands for every item or key and returns a list, so `items.*.name` is every item's name. A path that finds nothing returns `null`. A text result returns its first 8,000 characters; read on with a character range, `"8000:16000"`. Up to 20 paths a call. `select` also works on a fresh run, when the agent already knows the shape. A selection that is still too large comes back as its own outline.
+
+The result is kept encrypted for a day, readable only by the person whose agent ran it, then deleted. Results up to 5 MB are read from the API; past that they are cut, and the result says so.
 
 ## The MCPAPI connector
 
