@@ -3,7 +3,7 @@ title: The three tools
 description: search_tools, get_tool_details and execute_tool, with what each takes and returns.
 ---
 
-Your agent sees three tools, about 535 tokens of definitions in all. It finds an operation, reads its schema, and runs it. The same search finds your team's [skills](/using/skills/), and the agent reads one before a multi-step task.
+Your agent sees three tools, about 545 tokens of definitions in all. It finds an operation, reads its schema, and runs it. The same search finds your team's [skills](/using/skills/), and the agent reads one before a multi-step task.
 
 `search_tools` and `get_tool_details` are marked read-only (MCP `readOnlyHint`). `execute_tool` is marked as able to change data, including destructive operations, on outside APIs (`destructiveHint`, `openWorldHint`), so clients can ask before it runs.
 
@@ -54,7 +54,7 @@ Runs an operation.
 | `arguments` | object, optional | Must match the operation's `input_schema`. |
 | `search_id` | string, optional | The search that found this tool, for the logs. |
 | `connection` | string, optional | One of the API's connections that search listed, e.g. `"sandbox"`. Default: the usual one. |
-| `select` | string array, optional | Only these paths of the result, e.g. `"items.*.name"`. See [Large results](#large-results). |
+| `select` | string array (or one string), optional | Only these paths of the result, e.g. `"items.*.name"`. See [Large results](#large-results). |
 | `reply` | string, optional | A `reply_id` from an earlier run of this operation: select from that stored result instead of running. |
 
 Returns a `status`:
